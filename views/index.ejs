@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Messages</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="page">
+  <div class="container">
+    <h1> Messages</h1>
+    <ul>
+      <% messages.forEach(msg => { %>
+        <li><strong><%= msg.user %>:</strong> <%= msg.text %><em><%= msg.added.toLocaleString() %></em></li>
+      <% }) %>
+    </ul>
+    <h2>New Message</h2>
+    <form method="POST" action="/messages">
+      <input type="text" name="user" placeholder="Your name" required />
+      <input type="text" name="text" placeholder="Write a message..." required />
+      <button class="btn" type="submit">Send</button>
+    </form>
+    <a class="back" href="/">← Home</a>
+  </div>
+</body>
+</html>
